@@ -37,11 +37,6 @@
 - **Microsoft.Web.WebView2**（Microsoft WebView2 SDK License）
 - **Inno Setup 6**（Inno Setup License，见 `installer/LICENSE.InnoSetup.txt`）与 `ChineseSimplified.isl`
 
-## 实况禁用与终端 DPS
+## 实况禁用
 
 - `data/ban-avatars.bin` 为本地头像特征。由 `scripts/ban-templates.py` 读取 StrongholdAssistant 的 `data/operator_avatars` 生成，遮掉等阶和禁用角标。默认头像源自 bingyunhe/asp-assistant-arknights 的 PRTS 头像，皮肤来自 yuanyan3060/ArknightsGameResource 的 avatar（62fe51e）。游戏美术归上海鹰角网络所有。截图只用于本地回放，不随包提供。
-- `ui/sandbox/dps*.mjs`、`dpsV92/` 和 DPS 页面样式来自相邻 ArkWei 开发项目。V92 对应 2026-12-10 离线版，游戏数据为 ArknightsGameData 国服 V3_1_1（9a71210244df6a1db918b9637a43418c4727a5fd），终端补充模型由 ArkWei 提供。文件校验值见 `vendor/dps.sha256.json`。本地材料中未找到 V92 的独立再分发许可，公开发布前需核实授权。
-
-## DPS 阵容卡背景
-
-`src/ui/assets/dps/` 中 27 张精二背景来自 [PRTS](https://prts.wiki/) 的「立绘_干员名_2.png」，按干员面部位置裁切并转为 WebP。“暴躁铁皮”使用项目已有的 `assets/operators/char_618_acrbot.webp` 裁切。
