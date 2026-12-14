@@ -1,0 +1,142 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (for example v0.1.0). Leave blank when running on a tag.'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      version: ${{ steps.version.outputs.version }}
+      mirrorchyan_enabled: ${{ steps.mirrorchyan.outputs.enabled }}
+    steps:
+      - name: Resolve release tag
+        id: version
+        shell: pwsh
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
+        run: |
+          $tag = $env:REQUESTED_TAG
+          if (!$tag -and ($env:GITHUB_REF_TYPE -eq 'tag')) { $tag = $env:GITHUB_REF_NAME }
+          if ($tag -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$') {
+            throw 'Provide a tag such as v0.1.0 or run the workflow on a release tag.'
+          }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "version=$($tag.Substring(1))" >> $env:GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Use the tagged source when the tag already exists
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          $existingTag = git tag --list $env:RELEASE_TAG
+          if ($LASTEXITCODE -ne 0) { throw 'Unable to check for the release tag.' }
+          if ($existingTag) {
+            git checkout --detach "refs/tags/$env:RELEASE_TAG"
+            if ($LASTEXITCODE -ne 0) { throw 'Unable to check out the release tag.' }
+          }
+      - name: Record packaged commit
+        id: source
+        shell: pwsh
+        run: |
+          $sha = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Unable to identify the packaged commit.' }
+          "sha=$sha" >> $env:GITHUB_OUTPUT
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ensure Inno Setup 6 is available
+        shell: pwsh
+        run: |
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'
+          if (!(Test-Path -LiteralPath $compiler)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup 6 installation failed.' }
+          }
+      - run: npm run check:core
+      - run: npm run test:js
+      - run: dotnet test ArkWeiDesktop.sln -c Release
+      - name: Sync optional season recognition assets
+        shell: pwsh
+        env:
+          RUNTIME_ASSETS_URL: ${{ secrets.RUNTIME_ASSETS_URL || vars.RUNTIME_ASSETS_URL }}
+        run: |
+          if ($env:RUNTIME_ASSETS_URL) {
+            python tools/season-pipeline/sync-assets.py --from-archive $env:RUNTIME_ASSETS_URL
+            if ($LASTEXITCODE -ne 0) { throw 'Season asset sync failed.' }
+          } else {
+            Write-Host '::notice::RUNTIME_ASSETS_URL is unset. Packaging without season recognition assets.'
+          }
+      - name: Package release
+        shell: pwsh
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: pwsh -NoProfile -File scripts/package.ps1 -Version $env:RELEASE_VERSION
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ steps.source.outputs.sha }}
+          prerelease: ${{ contains(steps.version.outputs.version, '-') }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release/ArkWeiDesktop-v${{ steps.version.outputs.version }}-setup.exe
+            release/ArkWeiDesktop-v${{ steps.version.outputs.version }}-win-x64.zip
+            release/SHA256SUMS.txt
+      - name: Check optional MirrorChyan configuration
+        id: mirrorchyan
+        shell: pwsh
+        env:
+          MIRRORCHYAN_RID: ${{ vars.MIRRORCHYAN_RID }}
+          MIRRORCHYAN_UPLOAD_TOKEN: ${{ secrets.MIRRORCHYAN_UPLOAD_TOKEN }}
+        run: |
+          if ($env:MIRRORCHYAN_RID -and $env:MIRRORCHYAN_UPLOAD_TOKEN) {
+            'enabled=true' >> $env:GITHUB_OUTPUT
+          }
+
+  mirrorchyan:
+    needs: release
+    # Job conditions cannot read secrets. The release job exports only readiness.
+    if: ${{ needs.release.outputs.mirrorchyan_enabled == 'true' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - channel: stable
+            suffix: win-x64.zip
+          - channel: installer
+            suffix: setup.exe
+    steps:
+      - uses: MirrorChyan/uploading-action@v1
+        with:
+          filetype: latest-release
+          filename: ArkWeiDesktop-v${{ needs.release.outputs.version }}-${{ matrix.suffix }}
+          tag: ${{ needs.release.outputs.tag }}
+          os: win
+          arch: x64
+          channel: ${{ matrix.channel }}
+          mirrorchyan_rid: ${{ vars.MIRRORCHYAN_RID }}
+          github_token: ${{ github.token }}
+          upload_token: ${{ secrets.MIRRORCHYAN_UPLOAD_TOKEN }}

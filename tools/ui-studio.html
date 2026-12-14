@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArkWei Desktop · 本地 UI 预览工作台</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08090b;
+      --panel: #111317;
+      --border: #262a31;
+      --text: #ecedee;
+      --muted: #8b929a;
+      --accent: #22e3b2;
+      --accent-soft: rgb(34 227 178 / 12%);
+      --font: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 12% 0%, rgb(34 227 178 / 8%), transparent 34%),
+        radial-gradient(circle at 88% 100%, rgb(56 190 255 / 6%), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      display: flex;
+      flex-direction: column;
+    }
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.9rem;
+      padding: 0.65rem 1rem;
+      background: rgb(17 19 23 / 92%);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-right: 0.4rem;
+    }
+    .studio-brand small {
+      font-weight: 500;
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgb(34 227 178 / 28%);
+      border-radius: 999px;
+      padding: 0.1rem 0.5rem;
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    select, button {
+      font: inherit;
+      font-size: 0.78rem;
+      color: var(--text);
+      background: #181b20;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.32rem 0.58rem;
+      cursor: pointer;
+    }
+    button:hover, select:hover { border-color: #464e59; }
+    button.is-active {
+      color: #06231b;
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .spacer { flex: 1; }
+    .studio-stage {
+      flex: 1;
+      padding: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 1.25rem;
+      overflow: auto;
+    }
+    .frame-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-width: 100%;
+    }
+    .frame-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 0 0.2rem;
+    }
+    .frame-caption strong { color: var(--text); font-weight: 600; }
+    .frame-caption a { color: var(--accent); text-decoration: none; }
+    .frame-caption a:hover { text-decoration: underline; }
+    .dock-demo {
+      display: flex;
+      align-items: stretch;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #2b3038;
+      box-shadow: 0 24px 60px rgb(0 0 0 / 55%);
+      background: #0b0c0d;
+      max-width: 100%;
+    }
+    .game-placeholder {
+      width: 960px;
+      height: 760px;
+      background:
+        linear-gradient(135deg, rgb(22 30 42 / 92%), rgb(11 14 20 / 96%)),
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgb(255 255 255 / 3%) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgb(255 255 255 / 3%) 40px);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      border-right: 1px solid #2a2f37;
+    }
+    .game-placeholder h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.15rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .game-placeholder p { margin: 0.25rem 0; font-size: 0.84rem; max-width: 28rem; line-height: 1.55; }
+    .window-frame {
+      border: 1px solid #2e343d;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b0c0d;
+      box-shadow: 0 24px 60px rgb(0 0 0 / 55%);
+    }
+    .dock-demo .window-frame {
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    iframe {
+      display: block;
+      border: 0;
+      background: #0b0c0d;
+    }
+    .studio-tip {
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 0.5rem 1rem;
+      border-top: 1px solid var(--border);
+      background: rgb(17 19 23 / 85%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .studio-tip code {
+      color: var(--accent);
+      background: rgb(255 255 255 / 5%);
+      padding: 0.08rem 0.35rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="studio-brand">
+      ArkWei Desktop UI Studio <small>直连真实前端 src/ui</small>
+    </div>
+    <div class="control-group" role="group" aria-label="布局模式">
+      <button type="button" data-layout="dock" class="is-active">贴边侧栏 (游戏+400px)</button>
+      <button type="button" data-layout="sidebar">纯侧栏 (400×760)</button>
+      <button type="button" data-layout="workbench">宽屏工作台 (1280×840)</button>
+      <button type="button" data-layout="compare">双视图同屏对照</button>
+    </div>
+    <label class="control-group">场景
+      <select id="scenario">
+        <option value="r10">R10 · 远见 + 灵巧</option>
+        <option value="r14">R14 · 远见高叠层</option>
+        <option value="cap">R14 · 999 满层接管</option>
+        <option value="rewards">R12 · 多盟约收益</option>
+        <option value="standby">待命 · 未检测窗口</option>
+      </select>
+    </label>
+    <label class="control-group">工作台页
+      <select id="tab">
+        <option value="live">动态实况</option>
+        <option value="static">静态沙盒</option>
+        <option value="library">复盘与预设库</option>
+        <option value="settings">设置与更新</option>
+      </select>
+    </label>
+    <label class="control-group">主题
+      <select id="theme">
+        <option value="night">卫戍暗色 (Night)</option>
+        <option value="classic">经典浅色 (Classic)</option>
+      </select>
+    </label>
+    <label class="control-group">
+      <input type="checkbox" id="clean" checked> 隐藏模拟栏（真实窗口外观）
+    </label>
+    <span class="spacer"></span>
+    <button type="button" id="reload">刷新预览</button>
+  </header>
+
+  <main id="stage" class="studio-stage"></main>
+
+  <footer class="studio-tip">
+    <span>所有修改直接作用于 <code>src/ui/</code> 生产源码，刷新本页即见最新效果，定稿后无需任何同步步骤。</span>
+    <span>提示：也可直接全屏打开 <a href="../src/ui/" style="color:var(--accent)">../src/ui/</a> 调试原生响应尺寸。</span>
+  </footer>
+
+  <script>
+    const stage = document.querySelector("#stage");
+    const scenarioEl = document.querySelector("#scenario");
+    const tabEl = document.querySelector("#tab");
+    const themeEl = document.querySelector("#theme");
+    const cleanEl = document.querySelector("#clean");
+    const layoutBtns = [...document.querySelectorAll("[data-layout]")];
+    let layout = "dock";
+    let cacheBust = 0;
+
+    function buildUrl({ mode, tab }) {
+      const q = new URLSearchParams({
+        mode,
+        tab: tab || tabEl.value,
+        theme: themeEl.value,
+        scenario: scenarioEl.value,
+      });
+      if (cleanEl.checked) q.set("clean", "1");
+      if (cacheBust) q.set("_r", String(cacheBust));
+      return `../src/ui/index.html?${q.toString()}`;
+    }
+
+    function pane(title, subtitle, { mode, tab, width, height }) {
+      const url = buildUrl({ mode, tab });
+      return `<section class="frame-shell">
+        <div class="frame-caption">
+          <span><strong>${title}</strong> · ${subtitle} (${width}×${height})</span>
+          <a href="${url}" target="_blank" rel="noopener">新标签打开 ↗</a>
+        </div>
+        <div class="window-frame">
+          <iframe src="${url}" width="${width}" height="${height}" title="${title}"></iframe>
+        </div>
+      </section>`;
+    }
+
+    function render() {
+      layoutBtns.forEach(btn => btn.classList.toggle("is-active", btn.dataset.layout === layout));
+      if (layout === "dock") {
+        const url = buildUrl({ mode: "sidebar", tab: "live" });
+        stage.innerHTML = `<section class="frame-shell">
+          <div class="frame-caption">
+            <span><strong>贴边伴随效果模拟</strong> · 16:9 游戏窗口占位 + 400×760 真实贴边侧栏</span>
+            <a href="${url}" target="_blank" rel="noopener">独立打开侧栏 ↗</a>
+          </div>
+          <div class="dock-demo">
+            <div class="game-placeholder">
+              <div>
+                <h2>《明日方舟》卫戍协议 · 游戏画面占位区</h2>
+                <p>右侧为 <strong>400×760</strong> 真实无边框贴边侧栏。你可以直接点击右上角按钮、双击干员切换精锐、右键打开转职/装备菜单、点击棋盘放大修改或触发一键寻优。</p>
+                <p>在顶部切换场景、主题或切换到「宽屏工作台」查看完整功能。</p>
+              </div>
+            </div>
+            <div class="window-frame">
+              <iframe src="${url}" width="400" height="760" title="贴边侧栏"></iframe>
+            </div>
+          </div>
+        </section>`;
+        return;
+      }
+      if (layout === "sidebar") {
+        stage.innerHTML = pane("贴边侧栏", "Sidebar 400px", { mode: "sidebar", tab: "live", width: 400, height: 760 });
+        return;
+      }
+      if (layout === "workbench") {
+        stage.innerHTML = pane("宽屏工作台", tabEl.options[tabEl.selectedIndex].text, { mode: "workbench", tab: tabEl.value, width: 1280, height: 840 });
+        return;
+      }
+      stage.innerHTML =
+        pane("贴边侧栏", "Sidebar 400px", { mode: "sidebar", tab: "live", width: 400, height: 760 }) +
+        pane("宽屏工作台", tabEl.options[tabEl.selectedIndex].text, { mode: "workbench", tab: tabEl.value, width: 1120, height: 760 });
+    }
+
+    layoutBtns.forEach(btn => btn.addEventListener("click", () => { layout = btn.dataset.layout; render(); }));
+    [scenarioEl, tabEl, themeEl, cleanEl].forEach(el => el.addEventListener("change", render));
+    document.querySelector("#reload").addEventListener("click", () => { cacheBust = Date.now(); render(); });
+    render();
+  </script>
+</body>
+</html>

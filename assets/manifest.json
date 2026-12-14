@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "files": {
+    "covenant_bar_digits.json": {
+      "sha256": "86ee70ad22c603253fa2c02ce7333fce69cb0e443c1fdb577010e7d02bc1a343",
+      "size": 27720
+    },
+    "covenant_ids.json": {
+      "sha256": "5546d1a9c95534473df47067075ce25cace863d181ac5416b2fe00019dc36025",
+      "size": 604
+    },
+    "equipment.json": {
+      "sha256": "447f6c604990eca05c7c74a073f3906359e6caeb82b1cc065820a928709aa0e4",
+      "size": 26822
+    },
+    "field/tier-1.png": {
+      "sha256": "1a1615019175801fec67d2532e75913a60195a5bd31abbecd0110341fcff2fc2",
+      "size": 3353
+    },
+    "field/tier-2.png": {
+      "sha256": "d389c17b055f7e0fb1d31833a6d60d504280e72b63f9fc32519cde1dc45eb553",
+      "size": 3138
+    },
+    "field/tier-3.png": {
+      "sha256": "84da43fbf98309617e224ba3ff068d024b31832ed76f6fc43bcf96886e8c774a",
+      "size": 4217
+    },
+    "field/tier-4.png": {
+      "sha256": "01a9f73d6bc78d9bce0c06775e1c50c83e2a87ce755e2e09e46743887332c519",
+      "size": 2254
+    },
+    "field/tier-5.png": {
+      "sha256": "14f2683d9300480ce03e774be54be6af30342468e6ad551a3549ca0f0ecf7a5d",
+      "size": 3811
+    },
+    "field/tier-6.png": {
+      "sha256": "5835282b4631da4e02fe356c81a3af6912ad2ea8f69e36a32153be7adea2a35f",
+      "size": 1923
+    },
+    "garrison_board_refs.json": {
+      "sha256": "64a45c48eec9f9272144a5c71458691b034c0a32a5626c6b18aba0681abcf265",
+      "size": 27950
+    },
+    "garrison_maps.json": {
+      "sha256": "654639d1f8c28f23f9b869b5977bd12800ebddbc680ace3652a485cb9eba70df",
+      "size": 22801
+    },
+    "model/ocr/det.onnx": {
+      "sha256": "0b2d5f7e0785aaddff654b56daca2350db5b568a5f4db076133228eac8ac37ed",
+      "size": 4748886
+    },
+    "model/ocr/keys.txt": {
+      "sha256": "d1979e9f794c464c0d2e0b70a7fe14dd978e9dc644c0e71f14158cdf8342af1b",
+      "size": 74012
+    },
+    "model/ocr/rec.onnx": {
+      "sha256": "b75f2d6069e0ba45593b2f9d394bb4110ac800b5aaea87f3d0b60e27291a2c9d",
+      "size": 16517364
+    },
+    "operators.json": {
+      "sha256": "8f2397dc457082036e3e0279ab5058eec1cc0aafa808828951f7d27fe81fcb5b",
+      "size": 127091
+    },
+    "sprite-model-classes.json": {
+      "sha256": "4c06db8b0b6403109a11fb4e83396320c18553b882b6db594d9a36c02a7c579c",
+      "size": 3010
+    },
+    "sprite-model.onnx": {
+      "sha256": "c9c5e2c1952f7bd41cc2d221fd3ec815a028539ec43d25a8a805ef26db582e61",
+      "size": 6997338
+    },
+    "sprite-templates.bin.gz": {
+      "sha256": "f8665db0d508795675b1697ea830ac82a72cab65cad22123828232af57cba317",
+      "size": 31036381
+    },
+    "strategies.json": {
+      "sha256": "6d0244f9cb9fa79eabca78b03a5d9da1633b4f0bc99c39279c1fbdb889c6e7fe",
+      "size": 29864
+    },
+    "strategy_portraits.json": {
+      "sha256": "630238382a4817a76b47981e268744c01d7737b694840975931708ce19ec7b5a",
+      "size": 100440
+    },
+    "ban-avatars.bin": {
+      "sha256": "4c95d8e9083d4d95a055e6ce450941fa3afa43a835144e9388badb1c65c66102",
+      "size": 1382475
+    }
+  }
+}

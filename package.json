@@ -1,0 +1,12 @@
+{
+  "name": "arkwei-desktop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync:core": "node scripts/sync-arkwei-core.mjs",
+    "check:core": "node scripts/sync-arkwei-core.mjs --check",
+    "test:js": "node --test tests/js/*.test.mjs",
+    "package:zip": "node scripts/package-zip.mjs",
+    "dev:ui": "python3 -m http.server 7996 --bind 127.0.0.1"
+  }
+}

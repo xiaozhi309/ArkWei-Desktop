@@ -1,0 +1,30 @@
+# Build outputs
+bin/
+obj/
+out/
+dist/
+publish/
+release/
+*.user
+*.suo
+.vs/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Large visual recognition runtime assets & test screenshots
+# Managed via assets/manifest.json + tools/season-pipeline/sync-assets.py
+assets/runtime/
+tests/fixtures/screenshots/
+
+# Local private docs (also excluded in .git/info/exclude)
+.local-docs/
+
+tests/fixtures/
+*[Dd][Pp][Ss]*
+*facing*.mjs

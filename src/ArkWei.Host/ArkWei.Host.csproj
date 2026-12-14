@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>ArkWeiDesktop</AssemblyName>
+    <RootNamespace>ArkWei.Host</RootNamespace>
+    <ApplicationIcon>..\..\branding\icon.ico</ApplicationIcon>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="../../branding/icon.ico" Link="ArkWei.ico" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+    <ProjectReference Include="..\ArkWei.Core\ArkWei.Core.csproj" />
+    <ProjectReference Include="..\ArkWei.Recognition\ArkWei.Recognition.csproj" />
+  </ItemGroup>
+</Project>

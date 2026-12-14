@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="查阅明日方舟《卫戍协议：规程》的干员、装备、盟约和策略，探索数值、合成配方和层数效果。" />
+  <meta name="theme-color" content="#0b0c0d" />
+  <title>构想预演 · 规程数据库 · 明日方舟《卫戍协议：规程》</title>
+  <link rel="icon" type="image/webp" href="./assets/equipment/isomorphism.webp" />
+  <script>
+    (() => {
+      const themeKey = "arkwei_theme";
+      const root = document.documentElement;
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      let theme = root.dataset.theme;
+      try {
+        if (localStorage.getItem(themeKey) === "classic") theme = "classic";
+      } catch (_) {
+        // Theme switching still works when browser storage is unavailable.
+      }
+
+      function applyTheme(themeButton) {
+        const classic = theme === "classic";
+        root.dataset.theme = theme;
+        themeColor.content = classic ? "#edf1eb" : "#0b0c0d";
+        if (!themeButton) return;
+        const label = classic ? "经典主题" : "卫戍主题";
+        const next = classic ? "卫戍主题" : "经典主题";
+        themeButton.querySelector("span").textContent = label;
+        themeButton.setAttribute("aria-label", `当前${label}，切换为${next}`);
+        themeButton.title = `切换为${next}`;
+      }
+
+      if (window.parent !== window && window.parent.arkWeiSandbox) theme = window.parent.arkWeiSandbox.theme();
+      applyTheme();
+      document.addEventListener("DOMContentLoaded", () => {
+        const themeButton = document.getElementById("theme-toggle");
+        applyTheme(themeButton);
+        themeButton.addEventListener("click", () => {
+          theme = theme === "classic" ? "night" : "classic";
+          applyTheme(themeButton);
+          try {
+            localStorage.setItem(themeKey, theme);
+          } catch (_) {
+            // Keep the selected theme for the current page.
+          }
+        });
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="./sandbox/web.css" />
+  <link rel="stylesheet" href="./sandbox/desktop.css?v=6" />
+<link rel="stylesheet" href="./sandbox/tools.css?v=6"><link rel="stylesheet" href="./unit-editor.css"><link rel="stylesheet" href="./details.css"></head>
+<body class="db-page">
+  <div id="app">
+    <header class="topbar tool-topbar" id="app-topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="./assets/equipment/isomorphism.webp" alt="" width="34" height="34" draggable="false" />
+          </div>
+          <div class="brand-copy">
+            <h1 class="brand-title">构想预演</h1>
+            <div class="brand-meta">卫戍协议·规程 · 规程数据库</div>
+          </div>
+        </div>
+        <nav class="ark-mode-nav" aria-label="模拟工具">
+          <a href="./db.html" aria-current="page">规程数据库</a>
+          <a href="./index.html">叠层计算器</a>
+          <a href="./aegir.html">阿戈尔计算器</a>
+        </nav>
+        <div class="topbar-right">
+          <button type="button" id="theme-toggle" class="btn btn-sm topbar-theme">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor" />
+            </svg>
+            <span>卫戍主题</span>
+          </button>
+          <div class="topbar-utilities">
+            <span class="topbar-sep" aria-hidden="true"></span>
+            
+          </div>
+        </div>
+      </div>
+      <i class="topbar-progress" aria-hidden="true"></i>
+    </header>
+    <main id="db-interface">
+      <noscript><p class="surface-card">请启用 JavaScript 浏览规程数据库。</p></noscript>
+    </main>
+    <div id="db-notice" class="notice-area" role="status" aria-live="polite"></div>
+    <dialog class="db-detail-dialog" id="db-detail-dialog" aria-labelledby="db-detail-title"></dialog>
+  </div>
+  <footer class="reference-footer" id="sources" aria-labelledby="sources-title">
+    <section class="surface-card reference-inner">
+      <h2 id="sources-title" class="card-title">数据来源</h2>
+      <p>规程数据库收录「卫戍协议·规程」序列Ⅰ的干员、装备、盟约与策略。数值、展签与机制说明来自 <a href="https://prts.wiki/w/卫戍协议·规程" target="_blank" rel="noopener noreferrer">PRTS</a>。</p>
+    </section>
+    <p class="reference-disclaimer">这是玩家制作的非官方数据库。游戏名称、角色及原始图像的权利归鹰角网络及相关权利方所有。</p>
+  </footer>
+  <button type="button" class="btn faq-open" id="faq-open" aria-haspopup="dialog">
+    <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.8 7.6a2.3 2.3 0 0 1 4.4.8c0 1.5-2.2 1.8-2.2 3.1"/><circle cx="10" cy="14.4" r="0.6" fill="currentColor" stroke="none"/></svg>
+    常见问题
+  </button>
+  <dialog class="faq-dialog" id="faq-dialog" aria-labelledby="faq-title">
+    <div class="faq-dialog-body">
+      <div class="faq-heading">
+        <h2 id="faq-title" class="card-title">常见问题</h2>
+        <button type="button" class="btn btn-sm" data-close-faq aria-label="关闭常见问题" autofocus>关闭</button>
+      </div>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3 class="faq-q"><span class="faq-tag">Q1</span>为什么自动优化给出的站位与实战常规摆法不同？</h3>
+          <p class="faq-a">叠层计算器用于模拟特定条件下的理论叠层上限与机制交互，寻优目标仅为最大化单回合理论叠层数，不模拟出怪路线、承伤、阻挡及技能回转压力。实战受敌方波次与防线需求制约，通常难以完整复现理论上限，建议将结果作为上限参考，结合实际对局自行调整。如发现干员被部署至不可部署地块等违背地图规则的情况，请附带配置链接反馈。</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q"><span class="faq-tag">Q2</span>为什么部分配置下，普通华法琳的理论叠层高于精锐华法琳？</h3>
+          <p class="faq-a">存在两种符合游戏机制的情况：</p>
+          <ol class="faq-sublist">
+            <li><strong>存在固定加算上限（如薇薇安娜、坚雷策略）且配合阿米娅（医疗）时</strong>：普通华法琳转授特质为每次开技 +1、基础上限 7；精锐为每次 +2、基础上限 14。叠加固定上限后，普通华法琳达到上限所需的有效开技次数更多，从而触发更多次阿米娅（医疗）的额外叠层。在阿米娅加成较高且技能可开满的前提下，理论总层数可能高于精锐。</li>
+            <li><strong>场上已有精锐华法琳并需再部署第二名华法琳时</strong>：按默认规则，同品质华法琳对同一目标的转授特质共享上限池；普通与精锐属于不同品质特质，分别独立计算上限与触发次数。</li>
+          </ol>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q"><span class="faq-tag">Q3</span>为什么薇薇安娜会同时提升共盟约干员其他盟约的叠层上限？</h3>
+          <p class="faq-a">该行为与游戏内机制一致。薇薇安娜的判定条件为「场上与自身存在至少一个相同盟约的其他干员」，生效结果为直接提高该干员本回合战斗期的叠层上限（与坚雷策略同类），并不限定仅作用于共同盟约。干员通过装备获得与薇薇安娜相同的盟约后，其自身所有已激活盟约在战斗期的叠层上限均会同步增加。</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q"><span class="faq-tag">Q4</span>为什么计算结果与预期不符或数值偏低？</h3>
+          <p class="faq-a">建议依次核对以下设置：目标盟约是否达到激活人数门槛、战斗叠层模式是否设为「按设定次数结算」、单名干员是否填写了较低的开技次数、是否关闭了休整期叠层或停用了干员特质。此外，在大地图或多人筛选场景下，自动寻优采用启发式局部搜索以兼顾响应速度，不保证每次均找到全局数学最优解，可手动摆放核心干员后再执行站位优化。</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q"><span class="faq-tag">Q5</span>如何从多名备选干员中自动筛选最优阵容？为何存在人数上限？</h3>
+          <p class="faq-a">将备选干员放入「整备区」，点击「场上+整备区优选」，即可在人口上限内自动筛选组合并优化站位与朝向。由于组合数量随候选人数增长较快，为避免前端计算卡顿，当前限制场上与整备区总人数最多超出人口上限 4 人（例如 8 人口最多支持 12 选 8）。超出时，可将暂不参与筛选的干员移至「待摆放区」后再执行优选。</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q"><span class="faq-tag">Q6</span>提交反馈时，开发者能否看到我的排阵记录？如何反馈更容易收到回复？</h3>
+          <p class="faq-a">配置保存在本机。问题反馈会打开公开的 GitHub Issues，请先检查要分享的配置和截图，移除个人信息。离线版的分享链接指向在线工具，跨设备离线使用请导出配置。</p>
+        </article>
+      </div>
+    </div>
+  </dialog>
+  <a id="feedback-open" class="btn feedback-open" href="https://github.com/xiaozhi309/arkwei/issues/new/choose" target="_blank" rel="noopener noreferrer">问题反馈</a>
+  <script type="module" src="./sandbox/dbApp.mjs"></script>
+</body>
+</html>

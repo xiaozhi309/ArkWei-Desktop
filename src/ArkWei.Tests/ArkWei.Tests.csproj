@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
+    <ProjectReference Include="../ArkWei.Core/ArkWei.Core.csproj" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ArkWei.Recognition\ArkWei.Recognition.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../ArkWei.Host/Windowing/WorkbenchGeometry.cs" Link="Windowing/WorkbenchGeometry.cs" />
+    <Compile Include="../ArkWei.Host/Interop/Win32Interop.cs" Link="Windowing/Win32Interop.cs" />
+  </ItemGroup>
+</Project>

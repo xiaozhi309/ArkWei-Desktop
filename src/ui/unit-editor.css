@@ -1,0 +1,62 @@
+/* Small direction ticks on the facing edge, inspired by StrongholdAssistant's FieldBoard. */
+:is(#app, #app-dialog, body.phone) .board-cell .facing-badge[data-face] {
+  position:absolute; inset:auto; width:0; height:0; border:4px solid transparent; padding:0;
+  border-radius:0; background:none; box-shadow:none; z-index:7; pointer-events:none;
+  filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000);
+}
+.board-cell .facing-badge[data-face] svg {display:none}
+:is(#app, #app-dialog, body.phone) .board-cell .facing-badge[data-face="right"] { right:-3px; top:50%; translate:0 -50%; border-left:6px solid #46ffcd }
+:is(#app, #app-dialog, body.phone) .board-cell .facing-badge[data-face="left"] { left:-3px; top:50%; translate:0 -50%; border-right:6px solid #46ffcd }
+:is(#app, #app-dialog, body.phone) .board-cell .facing-badge[data-face="up"] { top:-3px; left:50%; translate:-50% 0; border-bottom:6px solid #46ffcd }
+:is(#app, #app-dialog, body.phone) .board-cell .facing-badge[data-face="down"] { bottom:-3px; left:50%; translate:-50% 0; border-top:6px solid #46ffcd }
+.quick-unit {margin:5px 0; padding:6px; border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-well);display:grid;gap:5px;color:var(--ink-primary);font-size:12px;min-width:0}
+.qu-line,.qu-directions {display:flex;align-items:center;gap:4px}
+.qu-line strong,.qu-directions {margin-right:auto}
+.quick-unit button[data-quick],.qu-line input {background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:5px;color:var(--ink-secondary);min-width:0;min-height:25px;padding:2px 6px;font:500 12px/1.35 var(--font-sans);cursor:pointer}
+.quick-unit button[data-quick]:hover {border-color:var(--border-strong);color:var(--ink-primary)}
+.quick-unit button[aria-pressed="true"] {background:var(--bg-emerald-tint);border-color:var(--border-emerald);color:var(--ink-emerald)}
+.quick-unit [data-quick="elite"][aria-pressed="true"] {color:var(--ink-amber);background:var(--bg-amber-tint);border-color:var(--border-amber)}
+.quick-unit .qu-directions button {font-size:16px;width:29px;height:26px}
+.qu-line input {flex:1; cursor:text}
+.qu-slots,.qu-items,.qu-bonds {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.qu-bonds {grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px}
+.quick-unit :is(.qu-slots,.qu-items) button {display:flex;align-items:center;justify-content:center;gap:3px;min-height:29px;padding:1px 3px}
+.quick-unit :is(.qu-slots,.qu-items) span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quick-unit img:not(.avatar-img){width:22px;height:22px;object-fit:contain}
+.qu-items,.qu-options .operator-options {max-height:148px;overflow:auto;overscroll-behavior:contain;margin-top:4px}
+.qu-options small {color:var(--ink-muted);font-size:11px}
+.quick-unit [hidden] {display:none}
+.qu-options,[data-editor],.quick-unit {scroll-margin-bottom:56px}
+.quick-unit .qu-line .phone-btn {font-size:12px;min-height:26px;padding:2px 4px}
+@media(max-width:340px){
+  .quick-unit .qu-directions {gap:2px}
+  .quick-unit .qu-directions button {width:25px}
+  .quick-unit .qu-line button {padding-inline:4px}
+}
+
+.quick-unit button.quality-toggle[data-quick] {
+  display:inline-flex; padding:2px; border-radius:16px; background:var(--bg-well);
+  font-weight:700; border-color:var(--border-strong);
+}
+.quality-toggle span {padding:4px 10px;border-radius:13px}
+.quality-toggle[aria-checked="false"] span:first-child {background:#38edca;color:#09241e}
+.quality-toggle[aria-checked="true"] span:last-child {background:#ffcd62;color:#362307}
+
+.quick-unit.qu-live {
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
+  gap:3px 5px;
+  padding:4px;
+  margin:3px 0;
+}
+.qu-live > .qu-line:first-child,.qu-live .qu-options {grid-column:1/-1;min-width:0}
+.qu-live .qu-line strong {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qu-live .qu-line {gap:3px}
+.qu-live .qu-line button[data-quick] {flex:none;min-height:24px;padding:2px 5px}
+.qu-live button.quality-toggle[data-quick] {padding:1px}
+.qu-live .quality-toggle span {padding:2px 6px}
+.qu-live .qu-directions {gap:2px}
+.qu-live .qu-directions button[data-quick] {width:23px;padding:0}
+.qu-live .qu-slots {min-width:0;gap:3px}
+.qu-live .qu-slots button[data-quick] {min-height:25px;padding:1px 3px;color:var(--ink-emerald)}
+.qu-live .qu-slots img:not(.avatar-img) {width:19px;height:19px}

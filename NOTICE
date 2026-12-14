@@ -1,0 +1,103 @@
+ArkWei-Desktop
+Copyright (c) 2026 ArkWei-Desktop contributors
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project adapts and re-implements selected recognition algorithms, window
+docking geometry, updater protocols, and Windows installer guards from
+StrongholdAssistant (https://github.com/LBEILC/StrongholdAssistant, Apache-2.0),
+which is itself a modified derivative of ASP Assistant · Arknights
+(https://github.com/bingyunhe/asp-assistant-arknights, Apache-2.0) and
+ASP Assistant (https://github.com/Moonfair/ASP_Assistant, Apache-2.0).
+
+Key modifications in ArkWei-Desktop:
+- Cross-platform recognition pipeline built on SkiaSharp and
+  Microsoft.ML.OnnxRuntime (removing System.Drawing.Common and MaaFramework
+  native dependencies for macOS offline regression testing and Windows runtime).
+- Integration with the ArkWei Regulation (卫戍协议：规程) covenant stacking engine,
+  full 26-covenant reward settlement engine, and board placement optimizer.
+- Dual-board (Live Dynamic Board + Isolated Static Sandbox) WebView2 UI with
+  side-by-side optimal placement mini-board diff view and rapid operator overrides.
+
+All adapted files retain modification notices in their source headers.
+The upstream NOTICE from StrongholdAssistant and its predecessors is retained
+verbatim below.
+
+Game artwork, character names, icons, calibration samples, and extracted game
+data belong to Hypergryph (上海鹰角网络科技有限公司) or their respective owners
+and are NOT relicensed under the Apache License, Version 2.0; see ASSETS.md.
+This project is an unofficial community tool and is not affiliated with or
+endorsed by Hypergryph / 鹰角网络.
+
+===============================================================================
+Upstream NOTICE from StrongholdAssistant (retained verbatim)
+===============================================================================
+
+StrongholdAssistant (高效雅雅·卫戍协议助手 / GXYY · Stronghold Assistant; formerly 卫戍协议助手)
+
+This project is a modified derivative of ASP Assistant · Arknights:
+https://github.com/bingyunhe/asp-assistant-arknights
+Derived from revision: 7951f21 (v1.5.0)
+
+That project is itself a modified derivative of ASP Assistant
+(https://github.com/Moonfair/ASP_Assistant). Its NOTICE is retained verbatim
+below. Both are distributed under the Apache License, Version 2.0; LICENSE
+contains the standard license text and LICENSE.upstream the original upstream
+license text, retained verbatim.
+
+Modifications copyright (c) 2026 StrongholdAssistant contributors.
+This distribution replaces the WPF interface with a WebView2-hosted web
+interface and adds a host process and message bridge. Modification notices
+are kept in the source headers of each changed file.
+This derivative is not an official release from either upstream project.
+
+Garrison Protocol board recognition and projection (colour sampling, distance
+capping and trimmed mean in BoardRecognizer, the board camera corners and the
+per-map colour references in data/garrison_board_refs.json) are adapted from the
+dev branch of ASP Assistant · Arknights (commit e4bee0d and later):
+https://github.com/bingyunhe/asp-assistant-arknights
+That code and data are distributed under the Apache License, Version 2.0; the
+adapted files carry modification notices in their source headers.
+
+-------------------------------------------------------------------------------
+NOTICE of ASP Assistant · Arknights (retained verbatim)
+-------------------------------------------------------------------------------
+
+ASP Assistant · Arknights
+
+This project is a modified derivative of ASP Assistant:
+https://github.com/Moonfair/ASP_Assistant
+Upstream author: Moonfair and upstream contributors.
+Upstream revision: 93b2ba8514f6591a67e4cbf5a6169dee7d065bf6
+
+The upstream project is distributed under the Apache License, Version 2.0.
+The original upstream license text is retained verbatim in LICENSE.upstream.
+The upstream copyright notice is: Copyright 2026 caihaojun.
+LICENSE contains the standard Apache License, Version 2.0 from apache.org.
+The modifications are licensed under that standard license. This does not
+remove or override the retained upstream license or its attribution notices.
+
+Modifications copyright (c) 2026 ASP Assistant Regulation contributors.
+This distribution contains modifications for the Regulation season, interface,
+themes, tracking, equipment comparison, tests, documentation and release setup.
+Modification notices are kept in the source headers of each changed file.
+This derivative is not an official release from either upstream author.
+
+The Windows installer is built with Inno Setup 6
+(Copyright (C) 1997-2025 Jordan Russell; portions Copyright (C) 2000-2025 Martijn Laan),
+used under the Inno Setup License; see installer/LICENSE.InnoSetup.txt.
+installer/ChineseSimplified.isl is the unofficial Simplified Chinese translation
+maintained by Zhenghan Yang (Kira), taken from https://github.com/jrsoftware/issrc;
+its original credits and notices are kept.
+
+Third-party libraries (SkiaSharp, Microsoft.ML.OnnxRuntime,
+Microsoft.Web.WebView2, PaddleOCR models) retain their own licenses.
+
+Live match information and DPS preview (2026-12-13)
+The match-page reader adapts the avatar locator, tier mask and UI scale logic
+from LBEILC/StrongholdAssistant (Apache-2.0), modified for BGRA images and
+ArkWei IDs. See ASSETS.md for portrait sources and attribution.
+The DPS modules are integrated from ArkWei, including the V92 offline damage
+model (2026-12-10) and ArkWei terminal models. Desktop changes cover offline
+navigation, loadout snapshots, training preferences and live-board settlement.
+Third-party game data and model rights remain with their respective owners.

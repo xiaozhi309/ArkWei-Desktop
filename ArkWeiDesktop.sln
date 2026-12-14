@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{4A318FBC-3974-4B06-BC18-DF04263736D8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArkWei.Core", "src\ArkWei.Core\ArkWei.Core.csproj", "{802BCDEE-F0AA-4FA4-A1B4-1C7753EBE09E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArkWei.Tests", "src\ArkWei.Tests\ArkWei.Tests.csproj", "{1FD7C1B0-B6C2-4B68-A826-580A917B9719}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArkWei.Recognition", "src\ArkWei.Recognition\ArkWei.Recognition.csproj", "{0969E8C5-A1EC-48D7-8A41-1BF1DC5FAE4A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArkWei.Host", "src\ArkWei.Host\ArkWei.Host.csproj", "{E3209404-DDF2-43DE-8077-03408B9FCD47}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArkWei.Launcher", "src\ArkWei.Launcher\ArkWei.Launcher.csproj", "{7944A9B6-233A-4D65-BCB2-4307604A3C98}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{802BCDEE-F0AA-4FA4-A1B4-1C7753EBE09E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{802BCDEE-F0AA-4FA4-A1B4-1C7753EBE09E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{802BCDEE-F0AA-4FA4-A1B4-1C7753EBE09E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{802BCDEE-F0AA-4FA4-A1B4-1C7753EBE09E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1FD7C1B0-B6C2-4B68-A826-580A917B9719}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1FD7C1B0-B6C2-4B68-A826-580A917B9719}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1FD7C1B0-B6C2-4B68-A826-580A917B9719}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1FD7C1B0-B6C2-4B68-A826-580A917B9719}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0969E8C5-A1EC-48D7-8A41-1BF1DC5FAE4A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0969E8C5-A1EC-48D7-8A41-1BF1DC5FAE4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0969E8C5-A1EC-48D7-8A41-1BF1DC5FAE4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0969E8C5-A1EC-48D7-8A41-1BF1DC5FAE4A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E3209404-DDF2-43DE-8077-03408B9FCD47}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3209404-DDF2-43DE-8077-03408B9FCD47}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E3209404-DDF2-43DE-8077-03408B9FCD47}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E3209404-DDF2-43DE-8077-03408B9FCD47}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7944A9B6-233A-4D65-BCB2-4307604A3C98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7944A9B6-233A-4D65-BCB2-4307604A3C98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7944A9B6-233A-4D65-BCB2-4307604A3C98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7944A9B6-233A-4D65-BCB2-4307604A3C98}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{802BCDEE-F0AA-4FA4-A1B4-1C7753EBE09E} = {4A318FBC-3974-4B06-BC18-DF04263736D8}
+		{1FD7C1B0-B6C2-4B68-A826-580A917B9719} = {4A318FBC-3974-4B06-BC18-DF04263736D8}
+		{0969E8C5-A1EC-48D7-8A41-1BF1DC5FAE4A} = {4A318FBC-3974-4B06-BC18-DF04263736D8}
+		{E3209404-DDF2-43DE-8077-03408B9FCD47} = {4A318FBC-3974-4B06-BC18-DF04263736D8}
+		{7944A9B6-233A-4D65-BCB2-4307604A3C98} = {4A318FBC-3974-4B06-BC18-DF04263736D8}
+	EndGlobalSection
+EndGlobal

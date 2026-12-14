@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0d">
+  <title>ArkWei Desktop · 盟约叠层计算器</title>
+  <link rel="icon" type="image/webp" href="./assets/equipment/isomorphism.webp">
+  <link rel="stylesheet" href="./styles.css?v=21">
+  <script type="module">
+    import("./app.mjs?v=23").catch(error => {
+      const status = document.querySelector("#app .loading-state");
+      if (!status) return;
+      status.classList.add("is-danger");
+      status.textContent = "工作台模块加载失败 · " + error.message;
+      const retry = document.createElement("button");
+      retry.className = "btn btn-sm";
+      retry.textContent = "重新加载";
+      retry.onclick = () => location.reload();
+      status.after(retry);
+    });
+  </script>
+  <link rel="stylesheet" href="./unit-editor.css">
+<link rel="stylesheet" href="./details.css?v=7"></head>
+<body>
+  <div id="app"><p class="empty-state loading-state" role="status">正在加载卫戍工作台…</p></div>
+  <iframe id="sandbox-frame" title="ArkWei 静态沙盒" hidden></iframe>
+  <iframe id="aegir-frame" title="阿戈尔计算器" hidden></iframe>
+  <iframe id="db-frame" title="规程数据库" hidden></iframe>
+  <input hidden type="file" id="screenshot" accept="image/png,image/jpeg,image/bmp,image/webp">
+  <div id="app-notice" class="notice-area" role="status" aria-live="polite"></div>
+  <dialog id="app-dialog" class="surface-card app-dialog" aria-labelledby="dialog-title">
+    <header class="card-header">
+      <h2 id="dialog-title" class="card-title"></h2>
+      <button type="button" class="btn btn-sm" data-dialog-action="close">关闭</button>
+    </header>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
